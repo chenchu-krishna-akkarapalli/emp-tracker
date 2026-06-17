@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id as employee_id, e.full_name, e.employee_code,\n                  es.annual_ctc::FLOAT8, ss.name as structure_name,\n                  es.effective_from::TEXT\n           FROM employee_salaries es\n           JOIN employees e ON e.id = es.employee_id\n           JOIN salary_structures ss ON ss.id = es.structure_id\n           ORDER BY e.full_name, es.effective_from DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "full_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "employee_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "annual_ctc",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "structure_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "effective_from",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      false,
+      null
+    ]
+  },
+  "hash": "d7db744e5997caa12f3046d209e103c483888a84eb05f28a0630e8e6b91357a1"
+}

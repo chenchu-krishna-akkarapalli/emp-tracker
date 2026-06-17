@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id,\n                  e.full_name as employee_name,\n                  COALESCE(SUM(t.cost), 0.0)::FLOAT8 as total_cost,\n                  COUNT(t.id)::BIGINT as total_invocations,\n                  e.ai_budget_limit::FLOAT8 as budget_limit\n           FROM employees e\n           LEFT JOIN ai_usage_telemetry t ON e.id = t.employee_id\n           GROUP BY e.id, e.full_name, e.ai_budget_limit\n           ORDER BY total_cost DESC\n           LIMIT 15",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "total_cost",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "total_invocations",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "budget_limit",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "95b5994c7739ece055fd6d78cb2ec0a6862460e38e44e0b33ec477b84f627a42"
+}

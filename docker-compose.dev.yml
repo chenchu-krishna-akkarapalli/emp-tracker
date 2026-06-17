@@ -1,0 +1,111 @@
+# employee-tracker — unified dev surfaces (Goal 5)
+#
+# Additive layer over docker-compose.yml. It does NOT redeclare postgres/redis/
+# server — it reuses them from the base stack on the same `edge` network. Run both
+# files together so the sync hub is up for all three surfaces:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+#
+# Or make it the default for `docker compose up` by adding to your .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml
+#
+# Surfaces (all hot-reload from the bind-mounted ./src; one edit → all three update):
+#   web     → http://localhost:1420            Vite HMR
+#   desktop → http://localhost:6080/vnc.html   Linux Tauri GUI via noVNC
+#   mobile  → http://localhost:8100            phone-frame preview (+ APK build node)
+#
+# See DOCKER-DEV.md for the Windows-host tradeoffs (no live Android emulator; the
+# desktop node is the Linux build, not the Windows .exe).
+name: employee-tracker
+
+services:
+  # ── web: Vite dev server with hot-module reload ─────────────────────────────
+  web-dev:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web.dev
+      provenance: false   # skip attestation export (local build-hang fix)
+    restart: unless-stopped
+    environment:
+      # Browser hits /api on :1420 → Vite proxies to the hub container.
+      VITE_HUB_PROXY: http://server:8080
+    ports:
+      - "${WEB_DEV_PORT:-1420}:1420"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.node.json:/app/tsconfig.node.json
+      # keep the container's own node_modules (correct arch) — never shadowed by host
+      - web_node_modules:/app/node_modules
+    depends_on:
+      server:
+        condition: service_healthy
+    networks: [edge]
+
+  # ── desktop: Linux Tauri GUI in Xvfb, streamed to the browser via noVNC ──────
+  desktop-dev:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.desktop
+      provenance: false   # skip attestation export (local build-hang fix)
+    restart: unless-stopped
+    environment:
+      # The core's sync + cross-surface relay talk to the hub container.
+      EMPLOYEE_TRACKER_HUB_URL: http://server:8080
+      SCREEN_GEOMETRY: ${DESKTOP_SCREEN:-1280x820x24}
+    ports:
+      - "${DESKTOP_VNC_PORT:-6080}:6080"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.node.json:/app/tsconfig.node.json
+      - ./src-tauri:/app/src-tauri
+      - desktop_node_modules:/app/node_modules
+      # Rust build caches — first compile is slow, the rest are fast.
+      - cargo_registry:/usr/local/cargo/registry
+      - tauri_target:/app/src-tauri/target
+    depends_on:
+      server:
+        condition: service_healthy
+    networks: [edge]
+
+  # ── mobile: phone-frame preview (hot-reload) + Android SDK build node ────────
+  mobile-dev:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.mobile
+      provenance: false   # skip attestation export (local build-hang fix)
+    restart: unless-stopped
+    environment:
+      EMPLOYEE_TRACKER_HUB_URL: http://server:8080
+    ports:
+      - "${MOBILE_PREVIEW_PORT:-8100}:8100"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tsconfig.node.json:/app/tsconfig.node.json
+      - ./src-tauri:/app/src-tauri
+      - mobile_node_modules:/app/node_modules
+      # mobile installs rust via rustup → CARGO_HOME is /root/.cargo (distinct from
+      # the desktop `rust` image's /usr/local/cargo), so it gets its own registry.
+      - mobile_cargo_registry:/root/.cargo/registry
+      - gradle_cache:/root/.gradle
+    networks: [edge]
+
+volumes:
+  web_node_modules:
+  desktop_node_modules:
+  mobile_node_modules:
+  cargo_registry:
+  mobile_cargo_registry:
+  tauri_target:
+  gradle_cache:

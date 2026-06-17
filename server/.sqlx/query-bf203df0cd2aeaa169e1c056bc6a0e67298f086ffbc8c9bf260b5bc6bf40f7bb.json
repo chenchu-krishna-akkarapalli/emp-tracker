@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payroll_entries SET status = 'approved', updated_at = now() WHERE period_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bf203df0cd2aeaa169e1c056bc6a0e67298f086ffbc8c9bf260b5bc6bf40f7bb"
+}

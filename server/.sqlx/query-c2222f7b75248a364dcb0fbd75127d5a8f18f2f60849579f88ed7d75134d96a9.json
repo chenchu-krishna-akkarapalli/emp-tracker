@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE ai_session_windows SET budget_consumed = budget_consumed + $1 WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Numeric",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c2222f7b75248a364dcb0fbd75127d5a8f18f2f60849579f88ed7d75134d96a9"
+}

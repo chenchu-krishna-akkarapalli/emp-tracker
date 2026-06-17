@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT ai_budget_limit::FLOAT8 as ai_budget_limit, ai_model_tier,\n                  ai_float_enabled, ai_float_opacity::FLOAT8 as ai_float_opacity,\n                  ai_tray_enabled, ai_hover_details,\n                  ai_alert_threshold::FLOAT8 as ai_alert_threshold, ai_sound_enabled\n           FROM employees WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ai_budget_limit",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 1,
+        "name": "ai_model_tier",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "ai_float_enabled",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "ai_float_opacity",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "ai_tray_enabled",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "ai_hover_details",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "ai_alert_threshold",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "ai_sound_enabled",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      false,
+      false,
+      null,
+      false,
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "024798927f9d30be525ae4cd6f2fd5d006f4994b8beeedf5ee5e5feebb658273"
+}

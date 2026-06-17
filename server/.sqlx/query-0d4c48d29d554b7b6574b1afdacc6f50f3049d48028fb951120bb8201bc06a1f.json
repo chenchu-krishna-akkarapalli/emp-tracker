@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pe.id as entry_id, pe.employee_id, e.email, e.full_name, e.employee_code,\n                  pe.gross_salary::FLOAT8, pe.basic_pay::FLOAT8, pe.hra::FLOAT8,\n                  pe.special_allowance::FLOAT8, pe.lop_days::FLOAT8, pe.lop_deduction::FLOAT8,\n                  pe.pf_employee::FLOAT8, pe.esi_employee::FLOAT8, pe.pt::FLOAT8,\n                  pe.tds::FLOAT8, pe.net_salary::FLOAT8\n           FROM payroll_entries pe\n           JOIN employees e ON e.id = pe.employee_id\n           WHERE pe.period_id = $1 AND pe.status = 'approved'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "entry_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "full_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "employee_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "gross_salary",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "basic_pay",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "hra",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 8,
+        "name": "special_allowance",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 9,
+        "name": "lop_days",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 10,
+        "name": "lop_deduction",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 11,
+        "name": "pf_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 12,
+        "name": "esi_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 13,
+        "name": "pt",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 14,
+        "name": "tds",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 15,
+        "name": "net_salary",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0d4c48d29d554b7b6574b1afdacc6f50f3049d48028fb951120bb8201bc06a1f"
+}

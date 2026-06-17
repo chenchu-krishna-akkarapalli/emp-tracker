@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, objective_id, title, start_value, target_value, current_value, weight, progress, created_at \n         FROM okr_key_results WHERE objective_id = $1 ORDER BY created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "objective_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "start_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "target_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "current_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "weight",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "progress",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8404ab749abc4efa805798f36704ec19d548c66c0168460616a0ca096a35e4a5"
+}

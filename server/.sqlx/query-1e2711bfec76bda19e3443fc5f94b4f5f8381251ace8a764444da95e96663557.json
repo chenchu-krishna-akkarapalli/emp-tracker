@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE employees SET\n            ai_float_enabled = $1,\n            ai_float_opacity = $2,\n            ai_tray_enabled = $3,\n            ai_hover_details = $4,\n            ai_alert_threshold = $5,\n            ai_sound_enabled = $6\n         WHERE id = $7",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Numeric",
+        "Int4",
+        "Int4",
+        "Numeric",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1e2711bfec76bda19e3443fc5f94b4f5f8381251ace8a764444da95e96663557"
+}

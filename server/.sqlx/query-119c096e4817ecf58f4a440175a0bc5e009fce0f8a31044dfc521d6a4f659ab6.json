@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, employee_id, cycle_id, feedback_scrambled, rating, created_at \n         FROM peer_feedback WHERE employee_id = $1 ORDER BY created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "cycle_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "feedback_scrambled",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "rating",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "119c096e4817ecf58f4a440175a0bc5e009fce0f8a31044dfc521d6a4f659ab6"
+}

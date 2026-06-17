@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Tracker — Mobile Dashboard (Aurora Core)</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#05070E; --surface:#0B101C; --glass:rgba(148,163,184,.06); --glasshi:rgba(148,163,184,.12);
+    --line:rgba(148,163,184,.14); --ink:#E6EDF7; --dim:#8A97AC; --faint:#5B6778;
+    --cyan:#22D3EE; --violet:#8B5CF6; --mint:#34D399; --amber:#FBBF24; --rose:#FB7185;
+    --aurora:linear-gradient(135deg,#22D3EE 0%,#8B5CF6 100%);
+    --glow2:0 0 0 1px rgba(34,211,238,.35), 0 0 24px rgba(34,211,238,.18);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  body{ background:#020308; font-family:Inter,sans-serif; color:var(--ink);
+        display:grid; place-items:center; min-height:100vh; padding:24px; }
+  .phone{ width:390px; height:844px; border-radius:44px; overflow:hidden; position:relative;
+          border:1px solid rgba(148,163,184,.25); box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 8px #000;
+          background:
+            radial-gradient(420px 260px at 110% -5%, rgba(139,92,246,.14), transparent 60%),
+            radial-gradient(380px 240px at -15% 105%, rgba(34,211,238,.10), transparent 60%),
+            var(--void);
+          display:flex; flex-direction:column; }
+  .glass{ background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--line); }
+  .mono{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+  .display{ font-family:"Space Grotesk",sans-serif; }
+  .chip{ font:600 10px "JetBrains Mono"; letter-spacing:.05em; padding:3px 8px; border-radius:999px; }
+  .navchip{ flex:0 0 auto; padding:7px 13px; border-radius:999px; font-size:12.5px; color:var(--dim);
+            background:var(--glass); border:1px solid var(--line); }
+  .navchip.active{ background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.18));
+            color:var(--ink); border-color:rgba(34,211,238,.35); }
+  .switch{ display:flex; align-items:center; gap:5px; }
+  .switch .track{ width:38px; height:21px; border-radius:999px; background:var(--glasshi); border:1px solid var(--line); position:relative; transition:all .18s var(--ease); }
+  .switch .knob{ position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:999px; background:#5B6778; transition:all .18s var(--ease); }
+  .switch[aria-checked="true"] .track{ background:var(--aurora); border-color:transparent; box-shadow:var(--glow2); }
+  .switch[aria-checked="true"] .knob{ left:19px; background:#fff; }
+  .switch .label{ font:500 9px "JetBrains Mono"; color:var(--faint); }
+  .switch[aria-checked="true"] .label{ color:var(--cyan); }
+  .pulse-dot{ animation:pulse 2s infinite; } @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  .glowpath{ filter:drop-shadow(0 0 5px rgba(34,211,238,.45)); }
+  .tab{ flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 0 6px;
+        color:var(--faint); font-size:9.5px; font-family:"JetBrains Mono"; letter-spacing:.04em; position:relative; }
+  .tab.active{ color:var(--cyan); }
+  .tab.active::before{ content:""; position:absolute; top:0; width:26px; height:2.5px; border-radius:2px; background:var(--aurora); }
+  .tbadge{ position:absolute; top:5px; right:calc(50% - 19px); min-width:15px; height:15px; padding:0 4px; border-radius:999px;
+        background:var(--amber); color:#1a1304; font:600 9px "JetBrains Mono"; display:grid; place-items:center; }
+  .qcard{ position:relative; overflow:hidden; border-radius:16px; }
+  .qcard .under{ position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between;
+        padding:0 18px; font:600 11px "JetBrains Mono"; border-radius:16px;
+        background:linear-gradient(90deg, rgba(52,211,153,.22), transparent 35%, transparent 65%, rgba(251,113,133,.22)); }
+  .masked [data-pii]{ filter:blur(7px); } [data-pii]{ transition:filter .18s var(--ease); }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001s!important; transition-duration:.001s!important; } }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- TOP BAR (44px) — title + compact switches -->
+  <header class="shrink-0 flex items-center gap-3 px-4 pt-9 pb-2.5 border-b" style="background:rgba(11,16,28,.8);backdrop-filter:blur(16px);border-color:var(--line)">
+    <div class="w-7 h-7 rounded-lg grid place-items-center display font-semibold text-[11px]" style="background:var(--aurora);color:#05070E">ET</div>
+    <div>
+      <div class="display text-[14.5px] font-semibold leading-none">Home</div>
+      <div class="text-[10px] mt-0.5" style="color:var(--faint)">Wed, Jun 11 · <span style="color:var(--mint)">geofence ✓</span></div>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="switch" id="swMask" role="switch" aria-checked="false" tabindex="0"><span class="label">MASK</span><span class="track"><span class="knob"></span></span></div>
+      <div class="switch" id="swLive" role="switch" aria-checked="true" tabindex="0"><span class="label">LIVE</span><span class="track"><span class="knob"></span></span></div>
+      <button class="relative w-8 h-8 rounded-xl grid place-items-center" style="background:var(--glasshi);color:var(--dim)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+        <span class="tbadge" style="right:-4px;top:-3px">12</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CHILD NAV → horizontal chips -->
+  <nav class="shrink-0 flex gap-2 px-4 py-2.5 overflow-x-auto" style="scrollbar-width:none">
+    <span class="navchip active">Overview</span><span class="navchip">My Attendance</span>
+    <span class="navchip">Leave · <b style="color:var(--amber)">6</b></span><span class="navchip">Payslips</span><span class="navchip">Goals</span>
+  </nav>
+
+  <!-- SCROLL CONTENT -->
+  <main class="flex-1 overflow-y-auto px-4 pb-3 space-y-3.5" style="scrollbar-width:none">
+
+    <!-- zero-click personal strip -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="glass rounded-2xl p-3.5">
+        <div class="text-[10px] mono" style="color:var(--faint)">LEAVE BALANCE</div>
+        <div class="mono text-[22px] mt-0.5">14.5 <span class="text-[11px]" style="color:var(--dim)">days</span></div>
+        <div class="chip mt-1 inline-block" style="background:rgba(52,211,153,.13);color:var(--mint)">+1.25 accrued</div>
+      </div>
+      <div class="glass rounded-2xl p-3.5">
+        <div class="text-[10px] mono" style="color:var(--faint)">NET PAY · MAY</div>
+        <div class="mono text-[22px] mt-0.5" data-pii>₹86,400</div>
+        <div class="chip mt-1 inline-block" style="background:rgba(34,211,238,.12);color:var(--cyan)">payslip ready</div>
+      </div>
+    </div>
+
+    <!-- gauge + hours, swipeable chart band -->
+    <div class="glass rounded-2xl p-4">
+      <div class="flex items-baseline justify-between">
+        <div class="display text-[14px] font-semibold">This week</div>
+        <span class="text-[10px] mono" style="color:var(--faint)">‹ swipe ›</span>
+      </div>
+      <div class="flex items-center gap-4 mt-2">
+        <svg viewBox="0 0 120 120" class="w-[104px] shrink-0" role="img" aria-label="Week progress 76 percent">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--glasshi)" stroke-width="9"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="url(#aur)" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="219 289" transform="rotate(-90 60 60)" class="glowpath"/>
+          <defs><linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+          <text x="60" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="19" fill="var(--ink)">30.4</text>
+          <text x="60" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="var(--faint)">of 40 h</text>
+        </svg>
+        <svg viewBox="0 0 170 96" class="flex-1" role="img" aria-label="Daily hours, Thursday peak 9.1">
+          <g fill="var(--glasshi)"><rect x="6"  y="30" width="14" height="58" rx="4"/><rect x="38" y="22" width="14" height="66" rx="4"/><rect x="70" y="34" width="14" height="54" rx="4"/><rect x="102" y="14" width="14" height="74" rx="4"/><rect x="134" y="60" width="14" height="28" rx="4"/></g>
+          <g fill="url(#aur)"><rect x="9"  y="26" width="14" height="62" rx="4"/><rect x="41" y="18" width="14" height="70" rx="4"/><rect x="73" y="30" width="14" height="58" rx="4"/><rect x="105" y="10" width="14" height="78" rx="4" class="glowpath"/><rect x="137" y="64" width="14" height="24" rx="4"/></g>
+          <g font-family="JetBrains Mono" font-size="8.5" fill="var(--faint)" text-anchor="middle"><text x="16" y="95">M</text><text x="48" y="95">T</text><text x="80" y="95">W</text><text x="112" y="95">T</text><text x="144" y="95">F</text></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- approvals — swipe cards -->
+    <div class="flex items-baseline justify-between px-0.5">
+      <div class="display text-[14px] font-semibold">Approvals</div>
+      <span class="text-[10px] mono" style="color:var(--cyan)">ALL 12 →</span>
+    </div>
+
+    <div class="qcard">
+      <div class="under"><span style="color:var(--mint)">✓ APPROVE</span><span style="color:var(--rose)">REJECT ✕</span></div>
+      <div class="glass rounded-2xl p-3.5 relative flex items-center gap-3" style="background:var(--surface)">
+        <div class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold shrink-0" style="background:var(--glasshi)">AR</div>
+        <div class="min-w-0">
+          <div class="text-[13px] truncate">Aisha R. · Earned leave</div>
+          <div class="text-[11px]" style="color:var(--faint)">Jun 16–18 · balance ✓ · no conflicts</div>
+        </div>
+        <span class="chip ml-auto shrink-0" style="background:rgba(251,191,36,.13);color:var(--amber)">LEAVE</span>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="under"><span style="color:var(--mint)">✓ APPROVE</span><span style="color:var(--rose)">REJECT ✕</span></div>
+      <div class="glass rounded-2xl p-3.5 relative flex items-center gap-3" style="background:var(--surface)">
+        <div class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold shrink-0" style="background:var(--glasshi)">DK</div>
+        <div class="min-w-0">
+          <div class="text-[13px] truncate">Dev K. · <span data-pii>₹8,420</span> travel</div>
+          <div class="text-[11px]" style="color:var(--mint)">policy ✓ · receipts hashed</div>
+        </div>
+        <span class="chip ml-auto shrink-0" style="background:rgba(34,211,238,.13);color:var(--cyan)">EXPENSE</span>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-3.5 flex items-center gap-3" style="opacity:.55">
+      <div class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold shrink-0" style="background:var(--glasshi)">MS</div>
+      <div class="min-w-0">
+        <div class="text-[13px] truncate">Meera S. · <span data-pii>₹52,000</span> offsite</div>
+        <div class="text-[11px]" style="color:var(--rose)">⚠ over cap — needs finance audit</div>
+      </div>
+      <span class="chip ml-auto shrink-0" style="background:rgba(251,113,133,.13);color:var(--rose)">🔒 AUDIT_FINANCE</span>
+    </div>
+
+    <div class="text-center text-[10px] mono pt-1 pb-2" style="color:var(--faint)">swipe right to approve · left to reject · 5s undo</div>
+  </main>
+
+  <!-- THUMB-ZONE CTA -->
+  <div class="shrink-0 px-4 pb-2.5">
+    <button class="w-full h-[52px] rounded-2xl display font-semibold text-[15px] flex items-center justify-center gap-2.5" style="background:var(--aurora);color:#05070E;box-shadow:var(--glow2)">
+      <span class="w-2 h-2 rounded-full pulse-dot" style="background:#05070E"></span>
+      PUNCH IN <span class="mono text-[13px] font-medium">09:12:44</span>
+    </button>
+  </div>
+
+  <!-- BOTTOM TAB BAR (64px) -->
+  <nav class="shrink-0 flex border-t pb-4" style="background:rgba(11,16,28,.92);backdrop-filter:blur(16px);border-color:var(--line)">
+    <div class="tab active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg>HOME</div>
+    <div class="tab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg>TIME</div>
+    <div class="tab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 12.5 5 5L20 6.5"/></svg>APPROVE<span class="tbadge">12</span></div>
+    <div class="tab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>PULSE</div>
+    <div class="tab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.8 3.5-6 7-6s6.2 2.2 7 6"/></svg>ME</div>
+  </nav>
+</div>
+
+<script>
+  const on = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); fn(); } }); };
+  const flip = el => { const v = el.getAttribute('aria-checked')==='true'; el.setAttribute('aria-checked', String(!v)); return !v; };
+  on(document.getElementById('swMask'), () => document.body.classList.toggle('masked', flip(document.getElementById('swMask'))));
+  on(document.getElementById('swLive'), () => { const s = flip(document.getElementById('swLive'));
+      document.querySelectorAll('.pulse-dot').forEach(d => d.style.animationPlayState = s ? 'running' : 'paused'); });
+</script>
+</body>
+</html>

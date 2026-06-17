@@ -1,0 +1,28 @@
+# AEGIS Firewall Middleware Security Policy
+
+[envelope]
+max_payload_bytes = 262144        # 256 KB
+max_field_bytes = 8192            # 8 KB
+max_json_depth = 16
+
+[rate_limiting]
+# Buckets configured: (capacity, fill_rate_per_sec)
+auth_capacity = 5
+auth_fill_rate = 0.0833           # 5 per minute
+
+mutation_capacity = 60
+mutation_fill_rate = 1.0          # 60 per minute
+
+query_capacity = 240
+query_fill_rate = 4.0             # 240 per minute
+
+export_capacity = 6
+export_fill_rate = 0.00166        # 6 per hour
+
+[ssrf]
+allowed_domains = [
+    "zoho.com",
+    "slack.com",
+    "employee-tracker.local",
+    "127.0.0.1"
+]

@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status, lop_days::FLOAT8 as lop_days, lop_deduction::FLOAT8 as lop_deduction,\n                pf_employee::FLOAT8 as pf_employee, esi_employee::FLOAT8 as esi_employee,\n                pt::FLOAT8 as pt, tds::FLOAT8 as tds, net_salary::FLOAT8 as net_salary\n         FROM payroll_entries WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "lop_days",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "lop_deduction",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "pf_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "esi_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "pt",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "tds",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "net_salary",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "1cd7f68632ac725b60a5c33c98a7ca770ffe1fc4da77392706d2a441d26c1e22"
+}

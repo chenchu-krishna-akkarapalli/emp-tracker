@@ -1,0 +1,68 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id, t.employee_id, e.full_name as employee_name, t.model_name,\n                  t.token_input, t.token_output, t.cost::FLOAT8 as cost, t.context, t.created_at\n           FROM ai_usage_telemetry t\n           JOIN employees e ON t.employee_id = e.id\n           ORDER BY t.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "employee_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "model_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "token_input",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "token_output",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "cost",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "context",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "73ad7f6063fb89cc5d8e637d01498eb01efa609bbad91d815799c34f7619ff54"
+}

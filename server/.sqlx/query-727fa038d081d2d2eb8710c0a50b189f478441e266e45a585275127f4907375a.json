@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payroll_entries\n               (period_id, employee_id, gross_salary, basic_pay, hra, special_allowance,\n                lop_days, lop_deduction, pf_employee, esi_employee, pt, tds, net_salary,\n                prev_net_salary, variance_pct, anomaly_flags, readiness_score)\n               VALUES ($1, $2, $3::FLOAT8, $4::FLOAT8, $5::FLOAT8, $6::FLOAT8, $7::FLOAT8, $8::FLOAT8, $9::FLOAT8, $10::FLOAT8, $11::FLOAT8, $12::FLOAT8, $13::FLOAT8, $14::FLOAT8, $15::FLOAT8, $16, $17)\n               ON CONFLICT (period_id, employee_id) DO UPDATE SET\n                 gross_salary = EXCLUDED.gross_salary, basic_pay = EXCLUDED.basic_pay,\n                 hra = EXCLUDED.hra, special_allowance = EXCLUDED.special_allowance,\n                 lop_days = EXCLUDED.lop_days, lop_deduction = EXCLUDED.lop_deduction,\n                 pf_employee = EXCLUDED.pf_employee, esi_employee = EXCLUDED.esi_employee,\n                 pt = EXCLUDED.pt, tds = EXCLUDED.tds, net_salary = EXCLUDED.net_salary,\n                 prev_net_salary = EXCLUDED.prev_net_salary, variance_pct = EXCLUDED.variance_pct,\n                 anomaly_flags = EXCLUDED.anomaly_flags, readiness_score = EXCLUDED.readiness_score,\n                 updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "727fa038d081d2d2eb8710c0a50b189f478441e266e45a585275127f4907375a"
+}

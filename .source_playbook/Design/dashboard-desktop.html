@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Tracker — Desktop Dashboard (Aurora Core)</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+@theme {
+  --color-void: #05070E;
+  --color-surface: #0B101C;
+  --color-glass: rgba(148,163,184,0.06);
+  --color-glasshi: rgba(148,163,184,0.12);
+  --color-line: rgba(148,163,184,0.14);
+  --color-ink: #E6EDF7;
+  --color-dim: #8A97AC;
+  --color-faint: #5B6778;
+  --color-cyan: #22D3EE;
+  --color-violet: #8B5CF6;
+  --color-mint: #34D399;
+  --color-amber: #FBBF24;
+  --color-rose: #FB7185;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+</style>
+<style>
+  :root{
+    --void:#05070E; --surface:#0B101C; --glass:rgba(148,163,184,.06); --glasshi:rgba(148,163,184,.12);
+    --line:rgba(148,163,184,.14); --ink:#E6EDF7; --dim:#8A97AC; --faint:#5B6778;
+    --cyan:#22D3EE; --violet:#8B5CF6; --mint:#34D399; --amber:#FBBF24; --rose:#FB7185;
+    --aurora:linear-gradient(135deg,#22D3EE 0%,#8B5CF6 100%);
+    --glow1:0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.35);
+    --glow2:0 0 0 1px rgba(34,211,238,.35), 0 0 24px rgba(34,211,238,.18);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  html.light{
+    --void:#F4F7FC; --surface:#FFFFFF; --glass:rgba(15,23,42,.04); --glasshi:rgba(15,23,42,.08);
+    --line:rgba(15,23,42,.10); --ink:#0B1220; --dim:#48556A; --faint:#7A879C;
+    --glow1:0 0 0 1px var(--line), 0 8px 24px rgba(15,23,42,.08);
+  }
+  body{ background:
+        radial-gradient(900px 480px at 85% -10%, rgba(139,92,246,.10), transparent 60%),
+        radial-gradient(700px 420px at -10% 110%, rgba(34,211,238,.08), transparent 60%),
+        var(--void);
+        color:var(--ink); font-family:"Inter",sans-serif; }
+  body::before{ content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+        background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size:48px 48px; mask-image:radial-gradient(700px 460px at 70% 0%, black, transparent 75%); }
+  .glass{ background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--line); box-shadow:var(--glow1); }
+  .mono{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+  .display{ font-family:"Space Grotesk",sans-serif; }
+  .railbtn{ width:44px; height:44px; border-radius:14px; display:grid; place-items:center; color:var(--dim);
+            transition:all .12s var(--ease); position:relative; }
+  .railbtn:hover{ background:var(--glasshi); color:var(--ink); }
+  .railbtn.active{ background:var(--aurora); color:#05070E; box-shadow:var(--glow2); }
+  .badge{ position:absolute; top:-3px; right:-3px; min-width:16px; height:16px; padding:0 4px; border-radius:999px;
+          background:var(--amber); color:#1a1304; font:600 10px "JetBrains Mono"; display:grid; place-items:center; }
+  .navitem{ display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; color:var(--dim);
+            font-size:13.5px; transition:all .12s var(--ease); cursor:pointer; }
+  .navitem:hover{ background:var(--glasshi); color:var(--ink); }
+  .navitem.active{ background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(139,92,246,.16));
+            color:var(--ink); box-shadow:inset 0 0 0 1px rgba(34,211,238,.30); }
+  /* ——— futuristic switch ——— */
+  .switch{ display:flex; align-items:center; gap:7px; cursor:pointer; user-select:none; }
+  .switch .label{ font:500 10.5px "JetBrains Mono"; letter-spacing:.08em; color:var(--faint); }
+  .switch .track{ width:44px; height:24px; border-radius:999px; background:var(--glasshi); border:1px solid var(--line);
+                  position:relative; transition:all .18s var(--ease); }
+  .switch .knob{ position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:999px; background:#5B6778;
+                  transition:all .18s var(--ease); }
+  .switch[aria-checked="true"] .track{ background:var(--aurora); border-color:transparent; box-shadow:var(--glow2); }
+  .switch[aria-checked="true"] .knob{ left:22px; background:#fff; }
+  .switch[aria-checked="true"] .label{ color:var(--cyan); }
+  /* ——— charts ——— */
+  .glowpath{ filter:drop-shadow(0 0 6px rgba(34,211,238,.45)); }
+  .drawin{ stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw .6s var(--ease) forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .pulse-dot{ animation:pulse 2s infinite; transform-origin:center; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+  .chip{ font:600 10.5px "JetBrains Mono"; letter-spacing:.06em; padding:3px 8px; border-radius:999px; }
+  .verdict{ font:600 12px Inter; padding:6px 12px; border-radius:10px; border:1px solid var(--line);
+            background:transparent; cursor:pointer; transition:all .12s var(--ease); }
+  .verdict.ok{ color:var(--mint); border-color:rgba(52,211,153,.35); } .verdict.ok:hover{ background:rgba(52,211,153,.12); }
+  .verdict.no{ color:var(--rose); border-color:rgba(251,113,133,.35); } .verdict.no:hover{ background:rgba(251,113,133,.12); }
+  .masked [data-pii]{ filter:blur(7px); transition:filter .18s var(--ease); }
+  [data-pii]{ transition:filter .18s var(--ease); }
+  .focusmode .hide-on-focus{ display:none; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001s!important; transition-duration:.001s!important; } }
+</style>
+</head>
+<body class="h-screen overflow-hidden flex">
+
+  <!-- ════ LEVEL 1 · ICON RAIL (72px) ════ -->
+  <aside class="w-[72px] shrink-0 h-full flex flex-col items-center py-4 gap-2 border-r" style="background:var(--surface);border-color:var(--line)">
+    <div class="w-10 h-10 rounded-xl grid place-items-center mb-3 display font-semibold text-sm" style="background:var(--aurora);color:#05070E">ET</div>
+    <button class="railbtn" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg></button>
+    <button class="railbtn" title="People"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15.5 5.6a3.2 3.2 0 1 1 .4 6.3M17 14.2c2 .5 3.3 2 3.7 4.8"/></svg></button>
+    <button class="railbtn active" title="Time"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><span class="badge hide-on-focus">6</span></button>
+    <button class="railbtn" title="Money"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+    <button class="railbtn" title="Growth"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 10 12l4 3.5L20 8"/><path d="M15 8h5v5"/></svg></button>
+    <button class="railbtn" title="Pulse"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="badge hide-on-focus">3</span></button>
+    <button class="railbtn" title="Intelligence"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4a5 5 0 0 1 5 5c0 1.8-.8 2.9-1.7 4-.7.8-1.3 1.8-1.3 3h-4c0-1.2-.6-2.2-1.3-3C7.8 11.9 7 10.8 7 9a5 5 0 0 1 5-5Z"/><path d="M10 19h4M10.7 21.5h2.6"/></svg></button>
+    <button class="railbtn" title="Control"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9v-5l7-3Z"/><path d="m9.3 12 1.9 1.9 3.5-3.8"/></svg></button>
+    <div class="mt-auto railbtn" title="Nandha K"><div class="w-8 h-8 rounded-full grid place-items-center text-[11px] font-semibold" style="background:var(--glasshi);color:var(--ink)">NK</div></div>
+  </aside>
+
+  <!-- ════ LEVEL 2 · CHILD SIDEBAR (232px, contextual to "Time") ════ -->
+  <aside class="w-[232px] shrink-0 h-full flex flex-col py-5 px-3 gap-1 border-r" style="background:var(--surface);border-color:var(--line)">
+    <div class="px-3 mb-2">
+      <div class="display text-[15px] font-semibold">Time</div>
+      <div class="text-[11px]" style="color:var(--faint)">attendance · leave · shifts · timesheets</div>
+    </div>
+    <div class="px-3 pt-2 pb-1 text-[10px] mono tracking-[.12em]" style="color:var(--faint)">TRACK</div>
+    <div class="navitem active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg>My Attendance</div>
+    <div class="navitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s5 2 5.5 5"/></svg>Team Roster</div>
+    <div class="px-3 pt-4 pb-1 text-[10px] mono tracking-[.12em]" style="color:var(--faint)">MANAGE</div>
+    <div class="navitem">Leave Requests <span class="ml-auto chip hide-on-focus" style="background:rgba(251,191,36,.15);color:var(--amber)">6</span></div>
+    <div class="navitem">Shift Patterns</div>
+    <div class="navitem">Timesheets <span class="ml-auto chip hide-on-focus" style="background:rgba(251,191,36,.15);color:var(--amber)">2</span></div>
+    <div class="mt-auto glass rounded-2xl p-3 mx-1">
+      <div class="text-[10.5px] mono" style="color:var(--faint)">GEOFENCE</div>
+      <div class="flex items-center gap-2 mt-1 text-[12.5px]" style="color:var(--mint)"><span class="w-2 h-2 rounded-full pulse-dot" style="background:var(--mint)"></span>Inside HQ radius</div>
+    </div>
+  </aside>
+
+  <!-- ════ MAIN ════ -->
+  <main class="flex-1 h-full flex flex-col min-w-0">
+
+    <!-- TOP BAR · breadcrumb + ⌘K + switch cluster + queue + punch -->
+    <header class="h-[56px] shrink-0 flex items-center gap-4 px-5 border-b" style="background:var(--surface);border-color:var(--line)">
+      <div class="text-[13px]" style="color:var(--dim)">Time <span style="color:var(--faint)">/</span> <span style="color:var(--ink)">My Attendance</span></div>
+      <div class="glass rounded-xl flex items-center gap-2 px-3 h-9 w-[300px] text-[12.5px]" style="color:var(--faint)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search people, modules, actions… <span class="ml-auto chip" style="background:var(--glasshi);color:var(--dim)">Ctrl K</span>
+      </div>
+
+      <!-- switch cluster -->
+      <div class="ml-auto flex items-center gap-4">
+        <div class="switch" id="swLive" role="switch" aria-checked="true" tabindex="0"><span class="label">◉ LIVE</span><span class="track"><span class="knob"></span></span></div>
+        <div class="switch" id="swMask" role="switch" aria-checked="false" tabindex="0"><span class="label">◑ MASK</span><span class="track"><span class="knob"></span></span></div>
+        <div class="switch" id="swDark" role="switch" aria-checked="true" tabindex="0"><span class="label">☾ DARK</span><span class="track"><span class="knob"></span></span></div>
+        <div class="switch" id="swFocus" role="switch" aria-checked="false" tabindex="0"><span class="label">◎ FOCUS</span><span class="track"><span class="knob"></span></span></div>
+      </div>
+
+      <button class="relative w-9 h-9 rounded-xl grid place-items-center" style="background:var(--glasshi);color:var(--dim)" title="Action Queue">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+        <span class="badge hide-on-focus">12</span>
+      </button>
+      <button class="h-9 px-4 rounded-xl display font-semibold text-[13px] flex items-center gap-2" style="background:var(--aurora);color:#05070E;box-shadow:var(--glow2)">
+        <span class="w-2 h-2 rounded-full pulse-dot" style="background:#05070E"></span>PUNCH IN <span class="mono text-[12px]">09:12:44</span>
+      </button>
+    </header>
+
+    <!-- CANVAS -->
+    <section class="flex-1 overflow-y-auto p-6 space-y-5" style="max-width:1320px">
+
+      <!-- KPI STRIP — zero-click data -->
+      <div class="grid grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[11px] mono tracking-wide" style="color:var(--faint)">HEADCOUNT</div>
+          <div class="mono text-[27px] mt-1">1,284</div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="chip" style="background:rgba(52,211,153,.13);color:var(--mint)">▲ 3.2%</span>
+            <svg width="84" height="30" viewBox="0 0 84 30"><path d="M2 24 14 20 26 22 38 14 50 16 62 9 74 11 82 5" fill="none" stroke="var(--cyan)" stroke-width="1.6" class="glowpath"/><circle cx="82" cy="5" r="2.4" fill="var(--cyan)" class="pulse-dot"/></svg>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[11px] mono tracking-wide" style="color:var(--faint)">PRESENT TODAY</div>
+          <div class="mono text-[27px] mt-1" style="color:var(--mint)">92.4%</div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="chip" style="background:rgba(52,211,153,.13);color:var(--mint)">1,186 in</span>
+            <svg width="84" height="30" viewBox="0 0 84 30"><path d="M2 12 14 14 26 9 38 13 50 8 62 10 74 6 82 8" fill="none" stroke="var(--mint)" stroke-width="1.6"/><circle cx="82" cy="8" r="2.4" fill="var(--mint)" class="pulse-dot"/></svg>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[11px] mono tracking-wide" style="color:var(--faint)">PENDING APPROVALS</div>
+          <div class="mono text-[27px] mt-1" style="color:var(--amber)">12</div>
+          <div class="mt-1 text-[12px]" style="color:var(--dim)">6 leave · 4 expense · 2 timesheet</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-[11px] mono tracking-wide" style="color:var(--faint)">AI BURN · WEEK</div>
+          <div class="mono text-[27px] mt-1" data-pii>$1,842</div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="chip" style="background:rgba(251,113,133,.13);color:var(--rose)">▼ 8% vs cap</span>
+            <svg width="84" height="30" viewBox="0 0 84 30"><path d="M2 22 14 19 26 21 38 15 50 17 62 12 74 14 82 10" fill="none" stroke="var(--violet)" stroke-width="1.6"/><circle cx="82" cy="10" r="2.4" fill="var(--violet)" class="pulse-dot"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART ROW 1 — aurora area + radial gauge -->
+      <div class="grid grid-cols-[1fr_320px] gap-4">
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-baseline justify-between">
+            <div><div class="display text-[15px] font-semibold">Attendance trend</div><div class="text-[11.5px]" style="color:var(--faint)">last 30 days · verified punches only</div></div>
+            <div class="flex gap-2"><span class="chip" style="background:var(--glasshi);color:var(--cyan)">30D</span><span class="chip" style="color:var(--faint)">Q</span><span class="chip" style="color:var(--faint)">Y</span></div>
+          </div>
+          <svg viewBox="0 0 640 210" class="w-full mt-3" role="img" aria-label="Attendance trend, 30 days, currently 92.4 percent">
+            <defs>
+              <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g stroke="var(--line)"><line x1="0" y1="52" x2="640" y2="52"/><line x1="0" y1="104" x2="640" y2="104"/><line x1="0" y1="156" x2="640" y2="156"/></g>
+            <g font-family="JetBrains Mono" font-size="10" fill="var(--faint)"><text x="6" y="48">95%</text><text x="6" y="100">90%</text><text x="6" y="152">85%</text></g>
+            <path d="M0 150 C40 140 60 96 100 92 C140 88 160 120 200 112 C240 104 260 60 300 64 C340 68 360 96 400 88 C440 80 460 44 500 48 C540 52 570 72 640 56 L640 210 L0 210 Z" fill="url(#fill)"/>
+            <path d="M0 150 C40 140 60 96 100 92 C140 88 160 120 200 112 C240 104 260 60 300 64 C340 68 360 96 400 88 C440 80 460 44 500 48 C540 52 570 72 640 56" fill="none" stroke="url(#aurora)" stroke-width="2.4" class="glowpath drawin"/>
+            <circle cx="640" cy="56" r="4" fill="var(--cyan)" class="pulse-dot"/>
+            <g><rect x="468" y="14" rx="8" width="120" height="40" fill="var(--surface)" stroke="var(--line)"/><text x="480" y="31" font-family="JetBrains Mono" font-size="11" fill="var(--faint)">JUN 09</text><text x="480" y="46" font-family="JetBrains Mono" font-size="13" fill="var(--ink)">94.1% · 1,208 in</text></g>
+          </svg>
+        </div>
+
+        <div class="glass rounded-2xl p-5 flex flex-col">
+          <div class="display text-[15px] font-semibold">Quota burn</div>
+          <div class="text-[11.5px]" style="color:var(--faint)">AI session budget · this week</div>
+          <svg viewBox="0 0 200 200" class="w-[190px] mx-auto mt-2" role="img" aria-label="Quota burn 68 percent">
+            <circle cx="100" cy="100" r="74" fill="none" stroke="var(--glasshi)" stroke-width="12"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="url(#aurora)" stroke-width="12" stroke-linecap="round"
+                    stroke-dasharray="316 465" transform="rotate(-90 100 100)" class="glowpath"/>
+            <g font-family="JetBrains Mono"><text x="100" y="97" text-anchor="middle" font-size="34" fill="var(--ink)" data-pii>68%</text>
+            <text x="100" y="120" text-anchor="middle" font-size="11" fill="var(--faint)">$1,842 / $2,700</text></g>
+          </svg>
+          <div class="mt-auto flex justify-between text-[11px] mono" style="color:var(--faint)"><span>RESETS IN <span style="color:var(--amber)">02:11:08</span></span><span style="color:var(--cyan)">DETAILS →</span></div>
+        </div>
+      </div>
+
+      <!-- CHART ROW 2 — pulse bars + orbit donut + queue -->
+      <div class="grid grid-cols-[320px_300px_1fr] gap-4">
+        <div class="glass rounded-2xl p-5">
+          <div class="display text-[15px] font-semibold">Weekly hours</div>
+          <div class="text-[11.5px] mb-2" style="color:var(--faint)">logged vs previous week</div>
+          <svg viewBox="0 0 270 150" class="w-full" role="img" aria-label="Weekly logged hours, peak Thursday 9.1 hours">
+            <g fill="var(--glasshi)"><rect x="12" y="60" width="18" height="80" rx="5"/><rect x="48" y="50" width="18" height="90" rx="5"/><rect x="84" y="66" width="18" height="74" rx="5"/><rect x="120" y="40" width="18" height="100" rx="5"/><rect x="156" y="55" width="18" height="85" rx="5"/><rect x="192" y="95" width="18" height="45" rx="5"/><rect x="228" y="120" width="18" height="20" rx="5"/></g>
+            <g fill="url(#aurora)"><rect x="16" y="52" width="18" height="88" rx="5"/><rect x="52" y="44" width="18" height="96" rx="5"/><rect x="88" y="58" width="18" height="82" rx="5"/><rect x="124" y="30" width="18" height="110" rx="5" class="glowpath"/><rect x="160" y="48" width="18" height="92" rx="5"/><rect x="196" y="102" width="18" height="38" rx="5"/><rect x="232" y="126" width="18" height="14" rx="5"/></g>
+            <g font-family="JetBrains Mono" font-size="9.5" fill="var(--faint)" text-anchor="middle"><text x="25" y="148">M</text><text x="61" y="148">T</text><text x="97" y="148">W</text><text x="133" y="148">T</text><text x="169" y="148">F</text><text x="205" y="148">S</text><text x="241" y="148">S</text></g>
+          </svg>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <div class="display text-[15px] font-semibold">Leave mix</div>
+          <div class="text-[11.5px] mb-1" style="color:var(--faint)">organization · June</div>
+          <svg viewBox="0 0 180 180" class="w-[150px] mx-auto" role="img" aria-label="Leave mix: casual 40, sick 25, earned 25, loss of pay 10 percent">
+            <g transform="rotate(-90 90 90)" fill="none" stroke-width="13">
+              <circle cx="90" cy="90" r="62" stroke="var(--cyan)"  stroke-dasharray="150 390" stroke-linecap="round"/>
+              <circle cx="90" cy="90" r="62" stroke="var(--violet)" stroke-dasharray="91 390" stroke-dashoffset="-156" stroke-linecap="round"/>
+              <circle cx="90" cy="90" r="62" stroke="var(--mint)"  stroke-dasharray="91 390" stroke-dashoffset="-253" stroke-linecap="round"/>
+              <circle cx="90" cy="90" r="62" stroke="var(--rose)"  stroke-dasharray="32 390" stroke-dashoffset="-350" stroke-linecap="round"/>
+            </g>
+            <text x="90" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="var(--ink)">388</text>
+            <text x="90" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="var(--faint)">DAYS</text>
+          </svg>
+          <div class="grid grid-cols-2 gap-1 text-[11px]" style="color:var(--dim)">
+            <span><i class="inline-block w-2 h-2 rounded-full mr-1" style="background:var(--cyan)"></i>Casual 40%</span>
+            <span><i class="inline-block w-2 h-2 rounded-full mr-1" style="background:var(--violet)"></i>Sick 25%</span>
+            <span><i class="inline-block w-2 h-2 rounded-full mr-1" style="background:var(--mint)"></i>Earned 25%</span>
+            <span><i class="inline-block w-2 h-2 rounded-full mr-1" style="background:var(--rose)"></i>LOP 10%</span>
+          </div>
+        </div>
+
+        <!-- ACTION QUEUE — inline verdicts, ≤2 clicks -->
+        <div class="glass rounded-2xl p-5 min-w-0">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="display text-[15px] font-semibold">Action queue</div>
+            <span class="text-[11px] mono" style="color:var(--cyan)">VIEW ALL 12 →</span>
+          </div>
+          <div class="divide-y" style="border-color:var(--line)">
+            <div class="flex items-center gap-3 py-2.5">
+              <div class="w-8 h-8 rounded-full grid place-items-center text-[10.5px] font-semibold shrink-0" style="background:var(--glasshi)">AR</div>
+              <div class="min-w-0"><div class="text-[13px] truncate">Aisha R. — <span style="color:var(--dim)">Earned leave · Jun 16–18</span></div><div class="text-[11px]" style="color:var(--faint)">balance ✓ · no team conflicts</div></div>
+              <span class="chip ml-auto shrink-0" style="background:rgba(251,191,36,.13);color:var(--amber)">LEAVE</span>
+              <button class="verdict ok shrink-0">✓</button><button class="verdict no shrink-0">✕</button>
+            </div>
+            <div class="flex items-center gap-3 py-2.5">
+              <div class="w-8 h-8 rounded-full grid place-items-center text-[10.5px] font-semibold shrink-0" style="background:var(--glasshi)">DK</div>
+              <div class="min-w-0"><div class="text-[13px] truncate">Dev K. — <span style="color:var(--dim)" data-pii>₹8,420 client travel</span></div><div class="text-[11px]" style="color:var(--mint)">policy ✓ · receipts hashed</div></div>
+              <span class="chip ml-auto shrink-0" style="background:rgba(34,211,238,.13);color:var(--cyan)">EXPENSE</span>
+              <button class="verdict ok shrink-0">✓</button><button class="verdict no shrink-0">✕</button>
+            </div>
+            <div class="flex items-center gap-3 py-2.5" style="opacity:.55">
+              <div class="w-8 h-8 rounded-full grid place-items-center text-[10.5px] font-semibold shrink-0" style="background:var(--glasshi)">MS</div>
+              <div class="min-w-0"><div class="text-[13px] truncate">Meera S. — <span style="color:var(--dim)" data-pii>₹52,000 offsite</span></div><div class="text-[11px]" style="color:var(--rose)">⚠ over cap · justification attached</div></div>
+              <span class="chip ml-auto shrink-0" style="background:rgba(251,113,133,.13);color:var(--rose)">🔒 AUDIT_FINANCE</span>
+            </div>
+            <div class="flex items-center gap-3 py-2.5">
+              <div class="w-8 h-8 rounded-full grid place-items-center text-[10.5px] font-semibold shrink-0" style="background:var(--glasshi)">JT</div>
+              <div class="min-w-0"><div class="text-[13px] truncate">Team Atlas — <span style="color:var(--dim)">Week 23 timesheets</span></div><div class="text-[11px]" style="color:var(--faint)">41.5 h avg · 0 cap breaches</div></div>
+              <span class="chip ml-auto shrink-0" style="background:rgba(139,92,246,.15);color:var(--violet)">TIMESHEET</span>
+              <button class="verdict ok shrink-0">✓</button><button class="verdict no shrink-0">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const on = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); fn(); } }); };
+  const flip = el => { const v = el.getAttribute('aria-checked')==='true'; el.setAttribute('aria-checked', String(!v)); return !v; };
+  on(document.getElementById('swMask'),  () => document.body.classList.toggle('masked',  flip(document.getElementById('swMask'))));
+  on(document.getElementById('swFocus'), () => document.body.classList.toggle('focusmode', flip(document.getElementById('swFocus'))));
+  on(document.getElementById('swDark'),  () => document.documentElement.classList.toggle('light', !flip(document.getElementById('swDark'))));
+  on(document.getElementById('swLive'),  () => { const onState = flip(document.getElementById('swLive'));
+      document.querySelectorAll('.pulse-dot').forEach(d => d.style.animationPlayState = onState ? 'running' : 'paused'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, basic_pct::FLOAT8, hra_pct::FLOAT8, special_pct::FLOAT8, pt_monthly::FLOAT8\n         FROM salary_structures ORDER BY name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "basic_pct",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "hra_pct",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "special_pct",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "pt_monthly",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "38d4400f67972cf679a6fa250e4737a81542207c1142a14aea1bf66e93575325"
+}

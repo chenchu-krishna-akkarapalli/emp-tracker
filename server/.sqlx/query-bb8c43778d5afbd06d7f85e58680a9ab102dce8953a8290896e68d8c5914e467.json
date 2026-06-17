@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(SUM(loss_of_pay_days), 0.0)::FLOAT8\n               FROM leave_requests\n               WHERE employee_id = $1 AND status = 'Approved' AND leave_type = 'LossOfPay'\n                 AND start_date <= (SELECT end_date::TEXT FROM payroll_periods WHERE id = $2)\n                 AND end_date >= (SELECT start_date::TEXT FROM payroll_periods WHERE id = $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "coalesce",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bb8c43778d5afbd06d7f85e58680a9ab102dce8953a8290896e68d8c5914e467"
+}

@@ -1,0 +1,60 @@
+# syntax=docker/dockerfile:1.7
+# ── mobile dev surface (phone-frame preview + Android SDK build node) ──────────
+#
+# Pragmatic mobile dev on a Windows/WSL2 host, where a real Android emulator can't
+# boot in a container (needs KVM). Two capabilities:
+#   1. A phone-frame web preview (deploy/mobile/index.html) that iframes the live
+#      Vite dev server — hot-reloads exactly like web/desktop. Served on :8100.
+#   2. A full Android SDK + NDK + Rust android targets, so you can build a real APK
+#      from the same source on demand:
+#        docker compose -f docker-compose.dev.yml exec mobile pnpm android:build
+#
+# Heavy image (JDK + Android SDK + NDK). The SDK lives in a named volume so it is
+# downloaded once. No live emulator — that's the documented Windows-host tradeoff.
+FROM eclipse-temurin:17-jdk-jammy
+
+ENV ANDROID_HOME=/opt/android-sdk \
+    ANDROID_SDK_ROOT=/opt/android-sdk \
+    DEBIAN_FRONTEND=noninteractive
+ENV PATH="${PATH}:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools:/root/.cargo/bin"
+
+# Node + pnpm, Python (static preview server), Rust (Android cross-compile), unzip.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      curl unzip python3 git build-essential file \
+ && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+ && apt-get install -y --no-install-recommends nodejs \
+ && npm install -g pnpm@10 \
+ && curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal \
+ && rm -rf /var/lib/apt/lists/*
+
+# Android command-line tools, platform/build-tools (compileSdk 36, per build.gradle.kts) + NDK.
+RUN mkdir -p ${ANDROID_HOME}/cmdline-tools \
+ && curl -fsSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
+ && unzip -q /tmp/cmdtools.zip -d ${ANDROID_HOME}/cmdline-tools \
+ && mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest \
+ && rm /tmp/cmdtools.zip \
+ && yes | sdkmanager --licenses >/dev/null \
+ && sdkmanager --install \
+      "platform-tools" \
+      "platforms;android-36" \
+      "build-tools;34.0.0" \
+      "ndk;26.1.10909125" >/dev/null
+
+# Rust targets Tauri Android cross-compiles to.
+RUN rustup target add aarch64-linux-android armv7-linux-androideabi \
+      i686-linux-android x86_64-linux-android
+
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --store-dir=/pnpm/store
+
+# Phone-frame preview page (served by the entrypoint).
+COPY deploy/mobile/ /preview/
+
+# 8100 = phone-frame preview
+EXPOSE 8100
+
+COPY deploy/mobile-entrypoint.sh /usr/local/bin/mobile-entrypoint.sh
+RUN chmod +x /usr/local/bin/mobile-entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/mobile-entrypoint.sh"]

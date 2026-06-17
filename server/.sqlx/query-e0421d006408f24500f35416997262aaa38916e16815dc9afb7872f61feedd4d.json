@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO salary_structures (name, basic_pct, hra_pct, special_pct, pt_monthly)\n         VALUES ($1, $2::FLOAT8, $3::FLOAT8, $4::FLOAT8, $5::FLOAT8)\n         ON CONFLICT (name) DO UPDATE SET\n           basic_pct = EXCLUDED.basic_pct, hra_pct = EXCLUDED.hra_pct,\n           special_pct = EXCLUDED.special_pct, pt_monthly = EXCLUDED.pt_monthly,\n           updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Float8",
+        "Float8",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e0421d006408f24500f35416997262aaa38916e16815dc9afb7872f61feedd4d"
+}

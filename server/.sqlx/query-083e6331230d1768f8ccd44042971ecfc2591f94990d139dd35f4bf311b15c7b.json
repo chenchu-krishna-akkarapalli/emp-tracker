@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, budget_consumed::FLOAT8 as budget_consumed, session_end\n           FROM ai_session_windows\n           WHERE employee_id = $1 AND is_active = 1 AND session_end > now()\n           LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "budget_consumed",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "session_end",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "083e6331230d1768f8ccd44042971ecfc2591f94990d139dd35f4bf311b15c7b"
+}

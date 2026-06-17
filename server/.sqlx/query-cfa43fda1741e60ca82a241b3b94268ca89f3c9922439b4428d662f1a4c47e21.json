@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO ai_usage_telemetry (employee_id, model_name, token_input, token_output, cost, context, created_at)\n         VALUES ($1, $2, $3, $4, $5, $6, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Numeric",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cfa43fda1741e60ca82a241b3b94268ca89f3c9922439b4428d662f1a4c47e21"
+}

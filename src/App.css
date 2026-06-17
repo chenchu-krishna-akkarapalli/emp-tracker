@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Aurora Core tokens — spec: .source_playbook/Design/DESIGN_SYSTEM.md
+   Runtime vars enable the DARK/LIGHT switch; @theme inline maps them to utilities. */
+:root {
+  color-scheme: dark;
+  --void: #05070e;
+  --surface: #0b101c;
+  --glass: rgba(148, 163, 184, 0.06);
+  --glasshi: rgba(148, 163, 184, 0.12);
+  --line: rgba(148, 163, 184, 0.14);
+  --ink: #e6edf7;
+  --dim: #8a97ac;
+  --faint: #5b6778;
+}
+html.light {
+  color-scheme: light;
+  --void: #f4f7fc;
+  --surface: #ffffff;
+  --glass: rgba(15, 23, 42, 0.04);
+  --glasshi: rgba(15, 23, 42, 0.08);
+  --line: rgba(15, 23, 42, 0.1);
+  --ink: #0b1220;
+  --dim: #48556a;
+  --faint: #7a879c;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-glass: var(--glass);
+  --color-glasshi: var(--glasshi);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-faint: var(--faint);
+  --color-cyan: #22d3ee;
+  --color-violet: #8b5cf6;
+  --color-mint: #34d399;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(139, 92, 246, 0.1), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, rgba(34, 211, 238, 0.08), transparent 60%),
+    var(--void);
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.glow-active {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 24px rgba(34, 211, 238, 0.18);
+}
+
+/* signature switch — 44×24, aurora track when ON */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.switch .label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+.switch .track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--glasshi);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #5b6778;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.switch[aria-checked="true"] .track {
+  background: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 24px rgba(34, 211, 238, 0.18);
+}
+.switch[aria-checked="true"] .knob {
+  left: 22px;
+  background: #fff;
+}
+.switch[aria-checked="true"] .label {
+  color: #22d3ee;
+}
+
+.pulse-dot {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* floating panels & overlays — DESIGN_SYSTEM §8: 240 ms, decel-snap */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise-in {
+  animation: rise-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* MASK switch — visual privacy only; authz stays in the Rust core */
+body.masked [data-pii] {
+  filter: blur(7px);
+}
+[data-pii] {
+  transition: filter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}

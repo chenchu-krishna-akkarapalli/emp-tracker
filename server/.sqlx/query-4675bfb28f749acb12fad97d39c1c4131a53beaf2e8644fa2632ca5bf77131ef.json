@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payslip_releases SET status = 'released', released_at = now() \n                 WHERE period_id = $1 AND employee_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4675bfb28f749acb12fad97d39c1c4131a53beaf2e8644fa2632ca5bf77131ef"
+}

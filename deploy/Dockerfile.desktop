@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1.7
+# ── desktop dev surface (Tauri 2 GUI in a virtual display, viewed via noVNC) ───
+#
+# This builds and runs the *Linux* Tauri app inside the container and exposes its
+# window over the web at http://localhost:6080 (noVNC). It does NOT produce the
+# Windows .exe — that's a native `pnpm tauri build` on the host. Treat this as a
+# browser-accessible preview of the desktop surface for cross-surface testing.
+#
+# First boot is slow: it compiles the Rust core (src-tauri). The cargo registry +
+# target dirs are named volumes (see compose) so subsequent boots are fast.
+FROM rust:1-bookworm
+
+# Node + pnpm for the Vite half of `tauri dev`.
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+ && apt-get install -y --no-install-recommends nodejs \
+ && npm install -g pnpm@10
+
+# Tauri 2 system deps + a minimal virtual desktop (Xvfb), window manager (fluxbox),
+# VNC server (x11vnc) and the noVNC web bridge (novnc + websockify). dbus +
+# gnome-keyring back the OS-keychain calls the core makes (keyring crate).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+      librsvg2-dev libsoup-3.0-dev patchelf file \
+      xvfb x11vnc fluxbox novnc websockify \
+      dbus-x11 gnome-keyring \
+      ca-certificates curl \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Cache JS deps from the lockfile (source itself is bind-mounted at runtime).
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --store-dir=/pnpm/store
+
+# noVNC web client (desktop GUI in a browser tab)
+EXPOSE 6080
+
+COPY deploy/desktop-entrypoint.sh /usr/local/bin/desktop-entrypoint.sh
+RUN chmod +x /usr/local/bin/desktop-entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/desktop-entrypoint.sh"]

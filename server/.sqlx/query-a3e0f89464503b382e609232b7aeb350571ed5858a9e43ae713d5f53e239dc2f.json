@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT start_value, target_value, current_value, objective_id FROM okr_key_results WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "start_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 1,
+        "name": "target_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "current_value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "objective_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a3e0f89464503b382e609232b7aeb350571ed5858a9e43ae713d5f53e239dc2f"
+}

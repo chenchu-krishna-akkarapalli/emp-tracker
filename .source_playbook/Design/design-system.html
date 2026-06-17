@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Core — Design System Showcase</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#05070E; --surface:#0B101C; --glass:rgba(148,163,184,.06); --glasshi:rgba(148,163,184,.12);
+    --line:rgba(148,163,184,.14); --ink:#E6EDF7; --dim:#8A97AC; --faint:#5B6778;
+    --cyan:#22D3EE; --violet:#8B5CF6; --mint:#34D399; --amber:#FBBF24; --rose:#FB7185;
+    --aurora:linear-gradient(135deg,#22D3EE 0%,#8B5CF6 100%);
+    --glow1:0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.35);
+    --glow2:0 0 0 1px rgba(34,211,238,.35), 0 0 24px rgba(34,211,238,.18);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  body{ background:
+        radial-gradient(900px 480px at 90% -10%, rgba(139,92,246,.10), transparent 60%),
+        radial-gradient(700px 420px at -10% 110%, rgba(34,211,238,.08), transparent 60%),
+        var(--void);
+        color:var(--ink); font-family:Inter,sans-serif; padding:48px 24px; }
+  .wrap{ max-width:1080px; margin:0 auto; }
+  .glass{ background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--line); box-shadow:var(--glow1); }
+  .mono{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+  .display{ font-family:"Space Grotesk",sans-serif; }
+  h2{ font-family:"Space Grotesk"; font-size:13px; letter-spacing:.14em; color:var(--faint); margin:40px 0 14px; }
+  .sw{ height:64px; border-radius:14px; display:flex; align-items:flex-end; padding:8px 10px; font:500 10px "JetBrains Mono"; }
+  .chip{ font:600 10.5px "JetBrains Mono"; letter-spacing:.06em; padding:4px 9px; border-radius:999px; }
+  .btn{ height:38px; padding:0 18px; border-radius:12px; font:600 13px Inter; display:inline-flex; align-items:center; gap:8px; cursor:pointer; transition:all .12s var(--ease); border:1px solid transparent; }
+  .btn.primary{ background:var(--aurora); color:#05070E; box-shadow:var(--glow2); }
+  .btn.ghost{ border-color:var(--line); color:var(--ink); background:transparent; } .btn.ghost:hover{ background:var(--glasshi); }
+  .btn.locked{ opacity:.45; border-color:var(--line); color:var(--dim); cursor:not-allowed; }
+  .switch{ display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+  .switch .label{ font:500 10.5px "JetBrains Mono"; letter-spacing:.08em; color:var(--faint); }
+  .switch .track{ width:44px; height:24px; border-radius:999px; background:var(--glasshi); border:1px solid var(--line); position:relative; transition:all .18s var(--ease); }
+  .switch .knob{ position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:999px; background:#5B6778; transition:all .18s var(--ease); }
+  .switch[aria-checked="true"] .track{ background:var(--aurora); border-color:transparent; box-shadow:var(--glow2); }
+  .switch[aria-checked="true"] .knob{ left:22px; background:#fff; }
+  .switch[aria-checked="true"] .label{ color:var(--cyan); }
+  .glowpath{ filter:drop-shadow(0 0 6px rgba(34,211,238,.45)); }
+  .pulse-dot{ animation:pulse 2s infinite; } @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  .focusring:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; border-radius:12px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001s!important; transition-duration:.001s!important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="display text-[26px] font-semibold">Aurora Core <span style="color:var(--faint)">— design system showcase</span></div>
+  <div class="text-[13px] mt-1" style="color:var(--dim)">Spec: <span class="mono" style="color:var(--cyan)">DESIGN_SYSTEM.md</span> · Behavior: <span class="mono" style="color:var(--cyan)">UX_RESEARCH.md</span> · Shells: <span class="mono">dashboard-desktop.html / dashboard-mobile.html</span></div>
+
+  <h2>01 · COLOR TOKENS</h2>
+  <div class="grid grid-cols-6 gap-3">
+    <div class="sw" style="background:#05070E;border:1px solid var(--line);color:var(--dim)">void #05070E</div>
+    <div class="sw" style="background:#0B101C;border:1px solid var(--line);color:var(--dim)">surface #0B101C</div>
+    <div class="sw" style="background:var(--glasshi);color:var(--dim)">glass rgba</div>
+    <div class="sw" style="background:#22D3EE;color:#05070E">cyan #22D3EE</div>
+    <div class="sw" style="background:#8B5CF6;color:#05070E">violet #8B5CF6</div>
+    <div class="sw" style="background:var(--aurora);color:#05070E">aurora 135°</div>
+    <div class="sw" style="background:#34D399;color:#05240f">mint #34D399</div>
+    <div class="sw" style="background:#FBBF24;color:#241a04">amber #FBBF24</div>
+    <div class="sw" style="background:#FB7185;color:#2a0a10">rose #FB7185</div>
+    <div class="sw" style="background:#E6EDF7;color:#0B1220">ink #E6EDF7</div>
+    <div class="sw" style="background:#8A97AC;color:#0B1220">dim #8A97AC</div>
+    <div class="sw" style="background:#5B6778;color:#E6EDF7">faint #5B6778</div>
+  </div>
+
+  <h2>02 · TYPOGRAPHY</h2>
+  <div class="glass rounded-2xl p-5 space-y-2">
+    <div class="display text-[28px] font-semibold">Space Grotesk 600 — page & card titles</div>
+    <div class="text-[14px]">Inter 400/500 — interface body, labels, and descriptions sit quietly under the data.</div>
+    <div class="mono text-[20px]" style="color:var(--cyan)">JetBrains Mono 500 — 1,284 · 92.4% · ₹86,400.00 (tabular-nums, data only)</div>
+  </div>
+
+  <h2>03 · FUTURISTIC SWITCHES (signature control)</h2>
+  <div class="glass rounded-2xl p-5 flex items-center gap-10 flex-wrap">
+    <div class="switch focusring" role="switch" aria-checked="true" tabindex="0"><span class="label">◉ LIVE</span><span class="track"><span class="knob"></span></span></div>
+    <div class="switch focusring" role="switch" aria-checked="false" tabindex="0"><span class="label">◑ MASK</span><span class="track"><span class="knob"></span></span></div>
+    <div class="switch focusring" role="switch" aria-checked="true" tabindex="0"><span class="label">☾ DARK</span><span class="track"><span class="knob"></span></span></div>
+    <div class="switch focusring" role="switch" aria-checked="false" tabindex="0"><span class="label">◎ FOCUS</span><span class="track"><span class="knob"></span></span></div>
+    <div class="text-[11.5px] ml-auto" style="color:var(--faint)">44×24 px · aurora track when ON · 180 ms knob · Space toggles · role="switch"</div>
+  </div>
+
+  <h2>04 · BUTTONS & VERDICTS</h2>
+  <div class="glass rounded-2xl p-5 flex items-center gap-4 flex-wrap">
+    <button class="btn primary focusring">⚡ Run pay cycle</button>
+    <button class="btn ghost focusring">Export ledger</button>
+    <button class="btn locked" title="Requires SANCTION_HIKE">🔒 Sanction hike</button>
+    <span class="chip" style="background:rgba(52,211,153,.13);color:var(--mint)">APPROVED</span>
+    <span class="chip" style="background:rgba(251,191,36,.13);color:var(--amber)">PENDING</span>
+    <span class="chip" style="background:rgba(251,113,133,.13);color:var(--rose)">TAMPER ALERT</span>
+    <span class="chip" style="background:rgba(34,211,238,.13);color:var(--cyan)">LIVE SYNC</span>
+    <div class="text-[11.5px] w-full" style="color:var(--faint)">Locked controls stay visible and name the missing bitmask — hidden ≠ protected (zero-trust honesty).</div>
+  </div>
+
+  <h2>05 · KPI TILE & GLASS CARD</h2>
+  <div class="grid grid-cols-3 gap-4">
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[11px] mono" style="color:var(--faint)">HEADCOUNT</div>
+      <div class="mono text-[27px] mt-1">1,284</div>
+      <div class="flex items-center justify-between mt-1">
+        <span class="chip" style="background:rgba(52,211,153,.13);color:var(--mint)">▲ 3.2%</span>
+        <svg width="84" height="30" viewBox="0 0 84 30"><path d="M2 24 14 20 26 22 38 14 50 16 62 9 74 11 82 5" fill="none" stroke="var(--cyan)" stroke-width="1.6" class="glowpath"/><circle cx="82" cy="5" r="2.4" fill="var(--cyan)" class="pulse-dot"/></svg>
+      </div>
+    </div>
+    <div class="glass rounded-2xl p-4" style="box-shadow:var(--glow2)">
+      <div class="text-[11px] mono" style="color:var(--cyan)">HOVER / ACTIVE STATE</div>
+      <div class="text-[13px] mt-2" style="color:var(--dim)">Border brightens to the cyan glow ring. The card never moves — light does the work.</div>
+    </div>
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[11px] mono" style="color:var(--faint)">SKELETON &gt; 400ms</div>
+      <div class="mt-2 space-y-2">
+        <div class="h-4 rounded-md" style="background:linear-gradient(90deg,var(--glass),var(--glasshi),var(--glass));background-size:200% 100%;animation:pulse 1.6s infinite"></div>
+        <div class="h-4 w-2/3 rounded-md" style="background:var(--glasshi)"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>06 · CHART LANGUAGE</h2>
+  <div class="grid grid-cols-3 gap-4">
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[12px] display font-semibold mb-1">Aurora area</div>
+      <svg viewBox="0 0 260 110" class="w-full">
+        <defs>
+          <linearGradient id="a2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+          <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M0 84 C30 76 44 46 70 44 C96 42 108 64 134 58 C160 52 172 26 198 30 C224 34 240 48 260 40 L260 110 L0 110 Z" fill="url(#f2)"/>
+        <path d="M0 84 C30 76 44 46 70 44 C96 42 108 64 134 58 C160 52 172 26 198 30 C224 34 240 48 260 40" fill="none" stroke="url(#a2)" stroke-width="2.2" class="glowpath"/>
+        <circle cx="260" cy="40" r="3.4" fill="var(--cyan)" class="pulse-dot"/>
+      </svg>
+    </div>
+    <div class="glass rounded-2xl p-4 grid place-items-center">
+      <div class="text-[12px] display font-semibold w-full mb-1">Radial gauge</div>
+      <svg viewBox="0 0 130 130" class="w-[108px]">
+        <circle cx="65" cy="65" r="48" fill="none" stroke="var(--glasshi)" stroke-width="10"/>
+        <circle cx="65" cy="65" r="48" fill="none" stroke="url(#a2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="205 302" transform="rotate(-90 65 65)" class="glowpath"/>
+        <text x="65" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="20" fill="var(--ink)">68%</text>
+        <text x="65" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="var(--faint)">QUOTA</text>
+      </svg>
+    </div>
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[12px] display font-semibold mb-1">Pulse bars + ghost</div>
+      <svg viewBox="0 0 260 110" class="w-full">
+        <g fill="var(--glasshi)"><rect x="14" y="40" width="20" height="62" rx="5"/><rect x="58" y="30" width="20" height="72" rx="5"/><rect x="102" y="46" width="20" height="56" rx="5"/><rect x="146" y="22" width="20" height="80" rx="5"/><rect x="190" y="58" width="20" height="44" rx="5"/></g>
+        <g fill="url(#a2)"><rect x="19" y="34" width="20" height="68" rx="5"/><rect x="63" y="24" width="20" height="78" rx="5"/><rect x="107" y="40" width="20" height="62" rx="5"/><rect x="151" y="14" width="20" height="88" rx="5" class="glowpath"/><rect x="195" y="64" width="20" height="38" rx="5"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <h2>07 · LAYOUT SHELLS</h2>
+  <div class="grid grid-cols-2 gap-4">
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[12px] display font-semibold mb-2">Desktop ≥1024 — 3-zone shell</div>
+      <svg viewBox="0 0 320 150" class="w-full">
+        <rect x="2" y="2" width="316" height="146" rx="10" fill="none" stroke="var(--line)"/>
+        <rect x="2" y="2" width="26" height="146" rx="10" fill="var(--glasshi)"/>
+        <rect x="32" y="2" width="62" height="146" fill="var(--glass)"/>
+        <rect x="98" y="2" width="220" height="22" fill="var(--glass)"/>
+        <rect x="106" y="34" width="200" height="24" rx="6" fill="var(--glasshi)"/>
+        <rect x="106" y="66" width="128" height="72" rx="6" fill="var(--glasshi)"/>
+        <rect x="242" y="66" width="64" height="72" rx="6" fill="var(--glasshi)"/>
+        <g font-family="JetBrains Mono" font-size="7.5" fill="var(--faint)"><text x="6" y="80" transform="rotate(-90 9 80)">RAIL 72</text><text x="40" y="80">CHILD 232</text><text x="150" y="16">TOP BAR · SWITCHES</text><text x="130" y="48">KPI STRIP</text><text x="150" y="104">CHARTS</text><text x="252" y="104">QUEUE</text></g>
+      </svg>
+    </div>
+    <div class="glass rounded-2xl p-4">
+      <div class="text-[12px] display font-semibold mb-2">Mobile &lt;768 — thumb shell</div>
+      <svg viewBox="0 0 320 150" class="w-full">
+        <rect x="106" y="2" width="108" height="146" rx="14" fill="none" stroke="var(--line)"/>
+        <rect x="106" y="2" width="108" height="18" rx="9" fill="var(--glass)"/>
+        <rect x="112" y="24" width="96" height="10" rx="5" fill="var(--glasshi)"/>
+        <rect x="112" y="40" width="96" height="56" rx="6" fill="var(--glasshi)"/>
+        <rect x="112" y="100" width="96" height="14" rx="7" fill="url(#a2)"/>
+        <rect x="106" y="120" width="108" height="28" rx="9" fill="var(--glass)"/>
+        <g font-family="JetBrains Mono" font-size="7" fill="var(--faint)"><text x="121" y="13">TOP + SWITCHES</text><text x="128" y="32">CHIP NAV</text><text x="134" y="70">CARDS</text><text x="125" y="110" fill="#05070E">PUNCH CTA</text><text x="124" y="136">5 TABS · 64PX</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="text-[11px] mono mt-10" style="color:var(--faint)">AURORA CORE v1 · motion 120/180/240/600ms · ease cubic-bezier(.22,1,.36,1) · focus ring 2px cyan · hit ≥44px mobile</div>
+</div>
+<script>
+  document.querySelectorAll('.switch').forEach(s => {
+    const fn = () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked')!=='true'));
+    s.addEventListener('click', fn);
+    s.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); fn(); } });
+  });
+</script>
+</body>
+</html>

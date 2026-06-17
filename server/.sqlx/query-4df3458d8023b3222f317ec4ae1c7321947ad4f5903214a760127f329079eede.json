@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id, r.sender_id, e1.full_name as sender_name, r.recipient_id, e2.full_name as recipient_name, \n                r.badge_type, r.message, r.created_at \n         FROM peer_recognitions r \n         JOIN employees e1 ON r.sender_id = e1.id \n         JOIN employees e2 ON r.recipient_id = e2.id \n         ORDER BY r.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "sender_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "sender_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "recipient_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "recipient_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "badge_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "message",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4df3458d8023b3222f317ec4ae1c7321947ad4f5903214a760127f329079eede"
+}

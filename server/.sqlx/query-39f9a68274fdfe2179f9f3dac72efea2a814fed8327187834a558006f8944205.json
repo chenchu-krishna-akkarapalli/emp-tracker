@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.id, c.kr_id, c.checked_in_by, e.full_name as checked_in_name, c.value, c.notes, c.created_at \n         FROM okr_checkins c \n         JOIN employees e ON c.checked_in_by = e.id \n         WHERE c.kr_id = $1 \n         ORDER BY c.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "kr_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "checked_in_by",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "checked_in_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "value",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "39f9a68274fdfe2179f9f3dac72efea2a814fed8327187834a558006f8944205"
+}

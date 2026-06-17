@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(DISTINCT employee_id)::BIGINT FROM ai_session_windows WHERE is_active = 1 AND session_end > now()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "737f72fec255a6453e2536bc925becee7dee2d274ca822b0e894b557f838ab76"
+}

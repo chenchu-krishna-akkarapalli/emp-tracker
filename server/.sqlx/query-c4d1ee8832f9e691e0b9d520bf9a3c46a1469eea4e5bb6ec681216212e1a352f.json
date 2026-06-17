@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT progress, weight FROM okr_key_results WHERE objective_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "progress",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 1,
+        "name": "weight",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c4d1ee8832f9e691e0b9d520bf9a3c46a1469eea4e5bb6ec681216212e1a352f"
+}

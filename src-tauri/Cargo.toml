@@ -1,0 +1,68 @@
+[package]
+name = "employee-tracker"
+version = "0.1.0"
+description = "Employee Tracker — local-first, zero-trust HRMS (Tauri client)"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "employee_tracker_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bitflags = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+regex = "1"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+ts-rs = "10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+toml = "0.8"
+unicode-normalization = "0.1"
+base64 = "0.22"
+aes-gcm = "0.10"
+async-trait = "0.1"
+dirs = "5"
+which = "6"
+regex-lite = "0.1"
+tokio = { version = "1", features = ["full"] }
+keyring = "2.1"
+tracing = "0.1"
+argon2 = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Security_Credentials", "Win32_Foundation"] }
+
+# ── debug-build crypto performance (Android login latency) ────────────────────
+# Tauri Android debug builds compile Rust unoptimized, so Argon2id verification
+# runs its memory-hard math at opt-level 0 — 8–10s per login. Compiling ONLY the
+# crypto crates at opt-level 3 (the rest of the dev profile stays debuggable) drops
+# verification to well under a second without weakening the hashing parameters.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.dev.package.password-hash]
+opt-level = 3
+
+
+
+

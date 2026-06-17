@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT model_name,\n                  COALESCE(SUM(cost), 0.0)::FLOAT8 as total_cost,\n                  COUNT(*)::BIGINT as total_invocations\n           FROM ai_usage_telemetry\n           GROUP BY model_name\n           ORDER BY total_cost DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "model_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "total_cost",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "total_invocations",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "e4c65a00c6618871bfec5037f891df7294da1d2e69eedb6807dc9484d0c42e91"
+}

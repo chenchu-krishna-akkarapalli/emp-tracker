@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO tax_declarations (employee_id, fiscal_year, section_80c, section_80d, hra_exemption)\n         VALUES ($1, $2, $3::FLOAT8, $4::FLOAT8, $5::FLOAT8)\n         ON CONFLICT (employee_id, fiscal_year) DO UPDATE SET\n           section_80c = EXCLUDED.section_80c,\n           section_80d = EXCLUDED.section_80d,\n           hra_exemption = EXCLUDED.hra_exemption,\n           updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Float8",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "884044c017915a85e34904008ee9ff1c81f8fa0b82d9902be3c2109f20c93db4"
+}

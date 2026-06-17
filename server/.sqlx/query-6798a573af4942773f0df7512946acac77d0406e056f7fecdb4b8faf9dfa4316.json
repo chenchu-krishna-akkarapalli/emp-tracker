@@ -1,0 +1,137 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pe.id, pe.period_id, pp.period_label, e.employee_code, e.full_name,\n                  pe.gross_salary::FLOAT8, pe.basic_pay::FLOAT8, pe.hra::FLOAT8,\n                  pe.special_allowance::FLOAT8, pe.lop_days::FLOAT8, pe.lop_deduction::FLOAT8,\n                  pe.pf_employee::FLOAT8, pe.esi_employee::FLOAT8, pe.pt::FLOAT8,\n                  pe.tds::FLOAT8, pe.net_salary::FLOAT8, pe.prev_net_salary::FLOAT8,\n                  pe.variance_pct::FLOAT8, pe.anomaly_flags, pe.status\n           FROM payroll_entries pe\n           JOIN payroll_periods pp ON pp.id = pe.period_id\n           JOIN employees e ON e.id = pe.employee_id\n           WHERE pe.period_id = $1 AND pe.employee_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "period_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "period_label",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "employee_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "full_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "gross_salary",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "basic_pay",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "hra",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 8,
+        "name": "special_allowance",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 9,
+        "name": "lop_days",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 10,
+        "name": "lop_deduction",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 11,
+        "name": "pf_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 12,
+        "name": "esi_employee",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 13,
+        "name": "pt",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 14,
+        "name": "tds",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 15,
+        "name": "net_salary",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 16,
+        "name": "prev_net_salary",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 17,
+        "name": "variance_pct",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 18,
+        "name": "anomaly_flags",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "status",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "6798a573af4942773f0df7512946acac77d0406e056f7fecdb4b8faf9dfa4316"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, e.employee_code, e.full_name,\n                  COALESCE(s.annual_ctc, 0.0)::FLOAT8 as annual_ctc,\n                  COALESCE(s.basic_pct, 0.40)::FLOAT8 as basic_pct,\n                  COALESCE(s.pt_monthly, 200.0)::FLOAT8 as pt_monthly,\n                  COALESCE(td.section_80c, 0.0)::FLOAT8 as sec_80c,\n                  COALESCE(td.section_80d, 0.0)::FLOAT8 as sec_80d\n           FROM employees e\n           LEFT JOIN LATERAL (\n               SELECT es.annual_ctc, ss.basic_pct, ss.pt_monthly\n               FROM employee_salaries es\n               JOIN salary_structures ss ON ss.id = es.structure_id\n               WHERE es.employee_id = e.id AND es.effective_from <= CURRENT_DATE\n               ORDER BY es.effective_from DESC LIMIT 1\n           ) s ON true\n           LEFT JOIN tax_declarations td\n               ON td.employee_id = e.id\n               AND td.fiscal_year = to_char(CURRENT_DATE, 'YYYY') || '-' || to_char(CURRENT_DATE + INTERVAL '1 year', 'YY')\n           WHERE e.status = 'active'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "full_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "annual_ctc",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "basic_pct",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "pt_monthly",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "sec_80c",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 7,
+        "name": "sec_80d",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "8628dad39a6c90d7d04b33a4f12409d4ad735ede4ed72bbfa25fe1f54c348a2d"
+}

@@ -1,0 +1,48 @@
+# ── Docker build-context excludes ─────────────────────────────────────────────
+# Keeps the context the daemon receives down to a few MB. The two worst offenders
+# on this repo are src-tauri/target (~43 GB) and src-tauri/gen (~7 GB) — never ship
+# them to the daemon. Patterns use **/ so nested copies are matched at any depth.
+
+# Rust build artifacts (huge — host-only, rebuilt in-container via cache mounts/volumes)
+**/target/
+target/
+server/target/
+src-tauri/target/
+
+# Tauri mobile/desktop generated output (Android/iOS projects, APKs, gen sources)
+src-tauri/gen/
+**/*.apk
+**/*.aab
+.tauri/
+
+# Node / pnpm (reinstalled in-container from the lockfile via a pnpm cache mount)
+**/node_modules/
+node_modules/
+.pnpm-store/
+
+# Frontend build output (produced inside the image, never sent in)
+dist/
+**/dist/
+
+# VCS, editor, local knowledge bases, secrets, logs
+.git/
+.gitignore
+.vscode/
+.idea/
+.obsidian/
+.claude/
+.source_playbook/
+archives/
+**/*.log
+.env
+.env.*
+!.env.example
+
+# Docker's own files don't need to enter the context
+docker-compose*.yml
+**/Dockerfile*
+.dockerignore
+
+# OS noise
+**/.DS_Store
+Thumbs.db

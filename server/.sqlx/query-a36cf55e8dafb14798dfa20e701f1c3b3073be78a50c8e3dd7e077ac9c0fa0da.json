@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(SUM(cost), 0.0)::FLOAT8 FROM ai_usage_telemetry",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "coalesce",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a36cf55e8dafb14798dfa20e701f1c3b3073be78a50c8e3dd7e077ac9c0fa0da"
+}

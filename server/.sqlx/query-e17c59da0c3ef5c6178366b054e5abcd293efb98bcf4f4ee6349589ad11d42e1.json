@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO ai_session_windows (employee_id, session_start, session_end, budget_consumed, is_active)\n             VALUES ($1, $2, $3, $4, 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz",
+        "Timestamptz",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e17c59da0c3ef5c6178366b054e5abcd293efb98bcf4f4ee6349589ad11d42e1"
+}

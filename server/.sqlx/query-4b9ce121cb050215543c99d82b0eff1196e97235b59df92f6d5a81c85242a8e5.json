@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id, r.employee_id, e.employee_code, e.full_name as employee_name, \n                  r.old_salary_id, r.new_annual_ctc, r.proposed_by, r.status, r.justification, \n                  r.sanctioned_at, r.created_at\n           FROM salary_revisions r\n           JOIN employees e ON r.employee_id = e.id\n           ORDER BY r.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "employee_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "employee_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "old_salary_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "new_annual_ctc",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "proposed_by",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "justification",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "sanctioned_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "4b9ce121cb050215543c99d82b0eff1196e97235b59df92f6d5a81c85242a8e5"
+}

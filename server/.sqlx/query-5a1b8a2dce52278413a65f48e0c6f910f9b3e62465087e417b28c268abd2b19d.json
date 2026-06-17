@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE timesheet_entries SET status = 'submitted', updated_at = now() WHERE employee_id = $1 AND date_string BETWEEN $2 AND $3 AND status = 'draft'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5a1b8a2dce52278413a65f48e0c6f910f9b3e62465087e417b28c268abd2b19d"
+}

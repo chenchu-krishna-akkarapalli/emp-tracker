@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT t.id, t.employee_id, t.task_id, p.id as project_id, p.name as project_name, pt.name as task_name, t.date_string, t.hours, t.notes, t.status\n        FROM timesheet_entries t\n        JOIN project_tasks pt ON t.task_id = pt.id\n        JOIN projects p ON pt.project_id = p.id\n        WHERE t.employee_id = $1 AND t.date_string BETWEEN $2 AND $3\n        ORDER BY t.date_string ASC, p.name ASC, pt.name ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "employee_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "task_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "project_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "project_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "task_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "date_string",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "hours",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 8,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "status",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "d81203e0d76c0f5c6384baeccf5f207fe8192d40a074bf49ecfc9a351c45ea6c"
+}
